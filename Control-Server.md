@@ -34,14 +34,26 @@ See [CONTROL_SERVER_ARCHITECTURE.md](https://github.com/gfargo/lights-pi/blob/ma
 |--------|------|---------|
 | POST | `/api/command` | AI natural-language command |
 | POST | `/api/action` | Structured action dispatch (used by [[MCP-Server]], bypasses AI interpreter) |
+| POST | `/api/batch` | Execute an ordered list of actions in one request |
+| POST | `/api/blackout` | Instant kill-all — zeroes every channel on targeted fixtures |
 | GET | `/api/status` | Multi-service health JSON |
 | GET | `/api/scenes` | List workspace scenes |
+| GET | `/api/scenes/<id>` | Describe a saved scene (per-fixture channel breakdown) |
 | POST | `/api/scenes/<id>/activate` | Apply a scene live |
 | POST | `/api/scenes/save` | Save scene XML to workspace permanently |
 | POST | `/api/scenes/snapshot` | Capture current state as a new scene |
+| POST | `/api/scenes/<id>/duplicate` | Clone a saved scene under a new name |
+| PATCH | `/api/scenes/<id>` | Rename a scene (and/or move its Path folder) |
+| DELETE | `/api/scenes/<id>` | Delete a saved scene |
 | GET | `/api/fixtures` | List fixtures with channel_info |
 | GET | `/api/fixture_channels/<id>` | Per-fixture channel breakdown |
+| POST | `/api/fixtures/<id>/identify` | Flash a fixture so you can locate it physically |
 | GET | `/api/groups` | List fixture groups |
+| POST | `/api/groups` | Create a new group |
+| PATCH | `/api/groups/<name>` | Rename / re-describe / replace fixture list |
+| DELETE | `/api/groups/<name>` | Delete a group |
+| POST | `/api/groups/<name>/fixtures` | Append fixtures to a group |
+| DELETE | `/api/groups/<name>/fixtures` | Remove fixtures from a group |
 | POST | `/api/channel` | Set a single channel value |
 | GET | `/api/channel_values` | Live DMX values from QLC+ |
 
