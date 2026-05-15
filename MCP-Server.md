@@ -61,6 +61,28 @@ See [MCP_SERVER.md](https://github.com/gfargo/lights-pi/blob/main/docs/MCP_SERVE
 | `set_channel` | Direct DMX channel write (power-user escape hatch) |
 | `save_scene` | Persist a scene XML (e.g. from `generate_scene`) to workspace |
 | `snapshot_scene` | Capture current live state as a new saved scene |
+| `blackout` | Instantly zero every channel on targeted fixtures (kill-all) |
+| `batch_action` | Execute an ordered list of actions in a single round trip |
+| `identify_fixture` | Flash a single fixture so the operator can locate it physically |
+
+### Group management
+
+| Tool | Effect |
+|------|--------|
+| `create_group` | New named subset from a fixture-ID list |
+| `delete_group` | Remove a group |
+| `update_group` | Rename, change description, or replace fixture list |
+| `add_fixtures_to_group` | Append fixtures to an existing group |
+| `remove_fixtures_from_group` | Remove fixtures from an existing group |
+
+### Scene management
+
+| Tool | Effect |
+|------|--------|
+| `describe_scene` | Return per-fixture channel values for a saved scene |
+| `delete_scene` | Remove a saved scene from the workspace |
+| `rename_scene` | Rename a scene (and/or move its folder Path) |
+| `duplicate_scene` | Copy a scene under a new name |
 
 ### Resources
 
