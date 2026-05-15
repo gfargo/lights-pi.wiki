@@ -87,6 +87,18 @@ Options: `--preview`, `--add-to-workspace`, `--output <file>`, `--style <style>`
 | `control-uninstall` | Remove control server |
 | `env-sync` | Push local .env to Pi and restart services |
 
+## MCP Server (LLM Agent Access)
+
+| Command | Description |
+|---------|-------------|
+| `mcp-install` | Install the MCP server on the Pi (Streamable HTTP @ :5001/mcp) |
+| `mcp-status` | Show MCP server status |
+| `mcp-logs` | Show MCP server logs |
+| `mcp-restart` | Restart MCP server |
+| `mcp-uninstall` | Remove MCP server |
+
+See [[MCP-Server]] for the full tool/resource reference and client wiring (Claude Desktop, ChatGPT, Cursor).
+
 ## Fixture Groups
 
 | Command | Description |

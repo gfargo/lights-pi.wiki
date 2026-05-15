@@ -5,25 +5,25 @@ Technical overview of how Lights Pi components fit together.
 ## System Diagram
 
 ```
-   Browser / phone / voice           ┌─────────── AI providers ──────────┐
-              │                      │  OpenAI • Anthropic • Ollama       │
-              │  WiFi / HTTPS        └─────────────┬─────────────────────┘
-              ▼                                    │
-       Raspberry Pi                                │
-   ┌─────────────────────────────┐                 │
-   │ nginx (80/443, optional)    │                 │
-   │ landing page + reverse proxy│                 │
-   └──────────┬──────────────────┘                 │
-              │                                    │
-   ┌──────────▼──────────────┐    HTTP+WebSocket   │
-   │ Flask control server    │◄────────────────────┘
-   │ (port 5000)             │
-   │  • AI chat → DMX        │
-   │  • Live virtual console │
-   │  • Fixture groups       │
-   │  • .qxf-aware channels  │
-   │  • Scene save/snapshot  │
-   └──────────┬──────────────┘
+   Browser / phone / voice    MCP-aware LLM agents    ┌─────────── AI providers ──────────┐
+              │              (Claude Desktop, etc.)   │  OpenAI • Anthropic • Ollama       │
+              │  WiFi / HTTPS        │                └─────────────┬─────────────────────┘
+              ▼                      ▼                              │
+       Raspberry Pi                                                 │
+   ┌─────────────────────────────┐  ┌──────────────────────────┐    │
+   │ nginx (80/443, optional)    │  │ MCP server (port 5001)   │    │
+   │ landing page + reverse proxy│  │  Streamable HTTP @ /mcp  │    │
+   └──────────┬──────────────────┘  └───────────┬──────────────┘    │
+              │                                 │ HTTP              │
+   ┌──────────▼─────────────────────────────────▼──┐ HTTP+WebSocket │
+   │ Flask control server (port 5000)              │◄───────────────┘
+   │  • AI chat → DMX                              │
+   │  • Live virtual console                       │
+   │  • Fixture groups                             │
+   │  • .qxf-aware channels                        │
+   │  • Scene save/snapshot                        │
+   │  • /api/action structured dispatch (for MCP)  │
+   └──────────┬────────────────────────────────────┘
               │ persistent WebSocket
               ▼
    ┌──────────────────────────┐
@@ -44,6 +44,7 @@ Technical overview of how Lights Pi components fit together.
 |---------|------|---------|
 | `qlcplus-web.service` | 9999 | QLC+ headless with web UI |
 | `lighting-control.service` | 5000 | Flask control server |
+| `lighting-mcp.service` | 5001 | MCP server (Streamable HTTP, LLM agent endpoint) — see [[MCP-Server]] |
 | `nginx` | 80/443 | Landing page + optional HTTPS reverse proxy |
 | `wifi-watchdog.timer` | — | Auto-recovery for dropped WiFi (every 2 min) |
 
@@ -88,7 +89,9 @@ This metadata flows to:
 | `/home/<user>/.qlcplus/default.qxw` | Active workspace (loaded by QLC+ on boot) |
 | `/home/<user>/.qlcplus/fixture_groups.json` | Persisted fixture groups |
 | `/home/<user>/control-server/` | Flask app source |
-| `/home/<user>/control-server-venv/` | Python virtual environment |
+| `/home/<user>/control-server-venv/` | Python virtual environment (control server) |
+| `/home/<user>/mcp-server/` | MCP server source |
+| `/home/<user>/mcp-server-venv/` | Python virtual environment (MCP server) |
 | `/usr/share/qlcplus/fixtures/` | System fixture definitions (.qxf) |
 | `~/.qlcplus/fixtures/` | User fixture definition overrides |
 | `/home/<user>/lightsctl.sh` | CLI entry point (deployed from workstation) |

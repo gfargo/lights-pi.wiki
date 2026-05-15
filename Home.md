@@ -4,13 +4,14 @@ Welcome to the Lights Pi documentation. Lights Pi is a headless Raspberry Pi lig
 
 ## What is Lights Pi?
 
-Lights Pi turns a Raspberry Pi into a dedicated DMX lighting controller that anyone on your studio network can operate from a browser, phone, or voice command. No physical access to the Pi needed.
+Lights Pi turns a Raspberry Pi into a dedicated DMX lighting controller that anyone on your studio network can operate from a browser, phone, voice command, or LLM agent. No physical access to the Pi needed.
 
 **Key capabilities:**
 
 - Control DMX fixtures through QLC+'s web interface
 - Generate lighting scenes with natural language ("make it warm and dim")
 - Manage fixtures and groups through a custom control server
+- **Expose the rig over [Model Context Protocol](https://modelcontextprotocol.io) so Claude Desktop, ChatGPT, Cursor, or any MCP-capable agent can drive the lights**
 - Provision and manage your Pi remotely with `lightsctl.sh`
 
 ## How It Works
@@ -18,7 +19,8 @@ Lights Pi turns a Raspberry Pi into a dedicated DMX lighting controller that any
 1. A Raspberry Pi runs QLC+ headless, connected to your fixtures via an ENTTEC DMX USB Pro
 2. The QLC+ web UI (port 9999) provides full fixture control from any browser
 3. A custom Flask control server (port 5000) adds AI-powered scene generation
-4. The `lightsctl.sh` CLI handles provisioning, deployment, and diagnostics from your workstation
+4. An MCP server (port 5001) exposes the same control surface to LLM agents over Streamable HTTP
+5. The `lightsctl.sh` CLI handles provisioning, deployment, and diagnostics from your workstation
 
 ## Getting Started
 

@@ -33,6 +33,7 @@ See [CONTROL_SERVER_ARCHITECTURE.md](https://github.com/gfargo/lights-pi/blob/ma
 | Method | Path | Purpose |
 |--------|------|---------|
 | POST | `/api/command` | AI natural-language command |
+| POST | `/api/action` | Structured action dispatch (used by [[MCP-Server]], bypasses AI interpreter) |
 | GET | `/api/status` | Multi-service health JSON |
 | GET | `/api/scenes` | List workspace scenes |
 | POST | `/api/scenes/<id>/activate` | Apply a scene live |
@@ -71,6 +72,10 @@ The server reads QLC+ `.qxf` fixture definition files to resolve each channel's 
 - Color commands drive the right channels per fixture type
 
 The parser checks `/usr/share/qlcplus/fixtures/` (system) and `~/.qlcplus/fixtures/` (user overrides).
+
+## LLM Agent Access
+
+To expose the same control surface to MCP-capable LLM agents (Claude Desktop, ChatGPT, Cursor, custom clients), install the sibling MCP server — see [[MCP-Server]]. It runs at port `5001` and calls back into this server's `/api/action` endpoint.
 
 ## Management Commands
 
