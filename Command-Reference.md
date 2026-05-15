@@ -58,7 +58,43 @@ All commands can also be run via Makefile shortcuts: `make <command>`
 | Command | Description |
 |---------|-------------|
 | `wifi-status` | Show current SSID and IP address |
+| `wifi-add-network <ssid> <pass> [priority]` | Add a WiFi network |
+| `wifi-test` | End-to-end connectivity test |
+| `wifi-watchdog-install` | Install auto-recovery watchdog |
 | `scan` | Scan network for Pi devices |
 | `ssh` | Open interactive shell on Pi |
 | `reboot` | Reboot the Pi |
 | `os-version` | Show OS and kernel version |
+
+## AI Scene Generation
+
+| Command | Description |
+|---------|-------------|
+| `generate-scene <desc> [options]` | Generate scene from natural language |
+| `list-templates` | List available scene templates |
+| `generate-from-template <name>` | Generate from pre-defined template |
+
+Options: `--preview`, `--add-to-workspace`, `--output <file>`, `--style <style>`, `--variations <n>`, `--mock`
+
+## Control Server
+
+| Command | Description |
+|---------|-------------|
+| `control-install` | Install the control server on the Pi |
+| `control-status` | Show control server status |
+| `control-logs` | Show control server logs |
+| `control-restart` | Restart control server |
+| `control-uninstall` | Remove control server |
+| `env-sync` | Push local .env to Pi and restart services |
+
+## Fixture Groups
+
+| Command | Description |
+|---------|-------------|
+| `group-list` | List all fixture groups |
+| `group-create <name> <ids> [desc]` | Create a new group |
+| `group-delete <name>` | Delete a group |
+| `group-scene <name> <desc> [opts]` | Generate scene for a group |
+| `group-template <name> <template>` | Apply template to a group |
+| `group-import` | Import groups from QLC+ workspace |
+| `group-export [--deploy]` | Export groups to workspace |

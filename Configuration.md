@@ -23,10 +23,18 @@ cp .env.example .env
 
 | Variable | Description | Default |
 |----------|-------------|---------|
+| `PI_HOSTNAME` | mDNS hostname set on the Pi | `lights` |
+| `QLC_PORT` | QLC+ web UI port | `9999` |
+| `SSH_KEY` | Path to SSH private key | — |
+| `BACKUP_STORAGE` | Local backup directory | `./backups` |
 | `WIFI2_SSID` | Secondary WiFi network | — |
 | `WIFI2_PSK` | Secondary WiFi password | — |
-| `QLC_WORKSPACE` | Path to QLC+ workspace file | `workspace.qxw` |
-| `DMX_DEVICE` | DMX device path | `/dev/dmx0` |
+| `AI_PROVIDER` | AI backend: `openai`, `anthropic`, or `ollama` | `openai` |
+| `AI_API_KEY` | API key for the chosen provider | — |
+| `AI_MODEL` | Model name (e.g. `gpt-4.1`) | `gpt-4.1` |
+| `AI_SCENE_STYLE` | Default scene style | `complete` |
+
+> **Note:** Use `PI_HOSTNAME`, not `HOSTNAME` — the latter is a macOS shell builtin.
 
 ## QLC+ Configuration
 
