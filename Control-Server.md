@@ -59,6 +59,12 @@ See [CONTROL_SERVER_ARCHITECTURE.md](https://github.com/gfargo/lights-pi/blob/ma
 | POST | `/api/diagnostics/test_dmx` | R → G → B → restore sweep across fixtures |
 | GET | `/api/diagnostics/logs/<service>` | Tail systemd journal for an allowlisted service |
 | GET | `/api/diagnostics/system` | Pi-level health JSON |
+| GET | `/api/chases` | List chases in the workspace |
+| GET | `/api/chases/<id>` | Describe a chase (steps, scene names, timing) |
+| POST | `/api/chases` | Create a new chase |
+| DELETE | `/api/chases/<id>` | Remove a chase |
+| POST | `/api/chases/<id>/start` | Start chase playback |
+| POST | `/api/chases/<id>/stop` | Stop chase playback |
 
 ## Saving Scenes
 
