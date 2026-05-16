@@ -49,6 +49,12 @@ This prevents the common problem of AI-generated scenes accidentally triggering 
 4. If you like it, click the 💾 save button to persist it permanently
 5. Saved scenes appear in the Scenes tab — no AI call needed to recall them
 
+## From an MCP Agent
+
+If you've installed the MCP server, the same generation pipeline is reachable as the `generate_scene` tool. Tell Claude Desktop (or any MCP client) something like *"generate a scene for a warm evening glow, apply it, and save it as 'evening edit'"* — it'll call `generate_scene` followed by `snapshot_scene` automatically. Agents can also use `describe_scene` to inspect any saved scene before activating it.
+
+See [[MCP-Server]] for the full tool catalog.
+
 ## Saving Scenes
 
 Every successful AI command in the web UI shows a 💾 save button. Clicking it:

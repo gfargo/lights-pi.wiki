@@ -12,6 +12,18 @@ Start with these commands to identify issues:
 ./lightsctl.sh diagnose    # Detailed diagnostic dump
 ```
 
+### From an MCP Agent
+
+If you've installed the MCP server (`mcp-install`), three diagnostic tools are available to any connected LLM client:
+
+| Tool | What it checks |
+|------|----------------|
+| `test_dmx` | Runs a known-good R → G → B sweep across every fixture's color channels and restores prior state. Visible confirmation that DMX is reaching the rig. |
+| `get_logs(service, n?)` | Tails the systemd journal for `qlcplus-web`, `lighting-control`, `lighting-mcp`, or `nginx`. |
+| `get_system_info()` | Pi-level health: CPU temperature, load, memory, disk, uptime, USB devices, service status. |
+
+Tell your agent *"the lights aren't responding, what's wrong?"* — it can call all three in sequence to triage without SSHing in.
+
 ## ENTTEC Not Detected
 
 **Symptoms:**

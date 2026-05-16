@@ -48,8 +48,29 @@ This runs `setup` (base install) followed by `harden` (firewall, watchdog, unatt
 ./lightsctl.sh open-web  # Open QLC+ web UI
 ```
 
+## Step 5: Install the Control Server (Optional)
+
+Adds an AI-powered web UI at `http://lights.local:5000` for natural-language commands, fixture groups, scene save/snapshot, and the live virtual console.
+
+```bash
+./lightsctl.sh control-install
+```
+
+See [[Control-Server]] for full details on what this adds.
+
+## Step 6: Install the MCP Server (Optional)
+
+Exposes the rig as a [Model Context Protocol](https://modelcontextprotocol.io) endpoint so Claude Desktop, ChatGPT, Cursor, or any custom agent can drive the lights via structured tool calls.
+
+```bash
+./lightsctl.sh mcp-install
+```
+
+Then add `http://lights.local:5001/mcp` to your MCP client's config. See [[MCP-Server]] for the full tool catalog (34 tools as of v2.7.0) and client wiring examples.
+
 ## Next Steps
 
 - Check the [[Command-Reference]] for all available commands
 - See [[Hardware-Setup]] for DMX fixture configuration
+- Read [[AI-Scene-Generation]] to start generating scenes with natural language
 - Visit [[Troubleshooting]] if you run into issues

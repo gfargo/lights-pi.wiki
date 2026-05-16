@@ -34,6 +34,19 @@ cp .env.example .env
 | `AI_MODEL` | Model name (e.g. `gpt-4.1`) | `gpt-4.1` |
 | `AI_SCENE_STYLE` | Default scene style | `complete` |
 
+### MCP Server Variables (Optional)
+
+Used by `lighting-mcp.service` when the MCP server is installed.
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `MCP_HOST` | Bind address for the MCP HTTP server | `0.0.0.0` |
+| `MCP_PORT` | Port the MCP endpoint listens on | `5001` |
+| `MCP_PATH` | Streamable HTTP mount path | `/mcp` |
+| `CONTROL_URL` | Where the MCP server reaches the Flask control server | `http://localhost:5000` |
+| `MCP_BEARER_TOKEN` | Reserved for bearer-token auth — scaffolded, not yet enforced | — |
+| `MCP_HTTP_TIMEOUT` | Seconds for upstream Flask calls | `30` |
+
 > **Note:** Use `PI_HOSTNAME`, not `HOSTNAME` — the latter is a macOS shell builtin.
 
 ## QLC+ Configuration
@@ -75,7 +88,7 @@ The `harden` command applies security best practices:
 ```
 
 This enables:
-- UFW firewall (allows SSH + QLC+ web UI only)
+- UFW firewall (allows SSH + QLC+ web UI). Additional ports are opened automatically when `control-install` and `mcp-install` run.
 - Hardware watchdog (auto-reboot on hang)
 - Unattended security upgrades
 - USB device permissions for ENTTEC
