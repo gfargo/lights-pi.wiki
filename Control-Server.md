@@ -65,6 +65,14 @@ See [CONTROL_SERVER_ARCHITECTURE.md](https://github.com/gfargo/lights-pi/blob/ma
 | DELETE | `/api/chases/<id>` | Remove a chase |
 | POST | `/api/chases/<id>/start` | Start chase playback |
 | POST | `/api/chases/<id>/stop` | Stop chase playback |
+| GET | `/api/cue_lists` | List saved cue lists (with runtime status) |
+| GET | `/api/cue_lists/active` | Currently-playing cue lists, with elapsed time |
+| GET | `/api/cue_lists/<id>` | Describe a cue list |
+| POST | `/api/cue_lists` | Create a new cue list |
+| PATCH | `/api/cue_lists/<id>` | Rename / re-describe / replace cues array |
+| DELETE | `/api/cue_lists/<id>` | Remove (stops playback first if running) |
+| POST | `/api/cue_lists/<id>/go` | GO — start playback |
+| POST | `/api/cue_lists/<id>/stop` | Halt running cue list |
 
 ## Saving Scenes
 
