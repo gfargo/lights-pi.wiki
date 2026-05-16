@@ -66,7 +66,7 @@ Exposes the rig as a [Model Context Protocol](https://modelcontextprotocol.io) e
 ./lightsctl.sh mcp-install
 ```
 
-Then add `http://lights.local:5001/mcp` to your MCP client's config. See [[MCP-Server]] for the full tool catalog (34 tools as of v2.7.0) and client wiring examples.
+Then add `http://lights.local:5001/mcp` to your MCP client's config. See [[MCP-Server]] for the full tool catalog (48 tools as of v2.9.0) and client wiring examples.
 
 ## Next Steps
 
