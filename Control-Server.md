@@ -9,9 +9,14 @@ Access it at `http://lights.local:5000`
 The control server provides:
 
 - **AI Chat** — Natural language commands ("make it warmer", "party mode", "fade to black over 5 seconds")
-- **Virtual Console** — Per-fixture channel sliders with correct labels from `.qxf` definitions
-- **Scene Management** — Activate existing scenes, save AI-generated ones permanently
-- **Fixture Groups** — Organize fixtures into named zones, target commands to specific groups
+- **Virtual Console** — Per-fixture channel sliders with correct labels from `.qxf` definitions, plus an **Identify** button per fixture (pulses it for physical location)
+- **Scene Management** — Activate, rename, duplicate, delete saved scenes via a hover-menu on each scene tile
+- **Cue Lists** (new tab) — Build audio-synced shows, GO/STOP playback, live elapsed-time indicator
+- **Chases** (new tab) — Build QLC+ chases from a scene picker, start/stop via the native chase engine
+- **Quick Tools** (new tab) — Kelvin slider for white balance, strobe rate slider, palette assignment
+- **Diagnostics** (new tab) — Pi health (CPU temp / load / memory / disk / uptime / USB / service status), test_dmx button, systemd log tail
+- **Fixture Groups** — Create / rename / delete groups inline from the drawer, organize fixtures into named zones, target commands to specific groups
+- **BLACKOUT** — Always-visible header button. Zeros every channel including strobe/macro state.
 - **Health Dashboard** — Live status of QLC+, WebSocket connection, AI provider, and workspace
 
 ## Installation
