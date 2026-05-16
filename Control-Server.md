@@ -56,6 +56,9 @@ See [CONTROL_SERVER_ARCHITECTURE.md](https://github.com/gfargo/lights-pi/blob/ma
 | DELETE | `/api/groups/<name>/fixtures` | Remove fixtures from a group |
 | POST | `/api/channel` | Set a single channel value |
 | GET | `/api/channel_values` | Live DMX values from QLC+ |
+| POST | `/api/diagnostics/test_dmx` | R → G → B → restore sweep across fixtures |
+| GET | `/api/diagnostics/logs/<service>` | Tail systemd journal for an allowlisted service |
+| GET | `/api/diagnostics/system` | Pi-level health JSON |
 
 ## Saving Scenes
 

@@ -84,6 +84,14 @@ See [MCP_SERVER.md](https://github.com/gfargo/lights-pi/blob/main/docs/MCP_SERVE
 | `rename_scene` | Rename a scene (and/or move its folder Path) |
 | `duplicate_scene` | Copy a scene under a new name |
 
+### Diagnostics
+
+| Tool | Effect |
+|------|--------|
+| `test_dmx` | R → G → B → restore sweep to verify DMX reaches the rig |
+| `get_logs` | Read N lines of a service's systemd journal (allowlisted services) |
+| `get_system_info` | Pi-level health: CPU temp, load, memory, disk, uptime, USB, services |
+
 ### Resources
 
 | URI | Payload |
