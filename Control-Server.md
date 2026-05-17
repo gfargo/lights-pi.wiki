@@ -8,7 +8,8 @@ Access it at `http://lights.local:5000`
 
 The control server provides:
 
-- **AI Chat** — Natural language commands ("make it warmer", "party mode", "fade to black over 5 seconds")
+- **Chat** (new default tab) — Full agentic Claude/ChatGPT-style conversation with access to ~39 MCP tools. The LLM plans multi-step operations ("set up three-point lighting and save it as a scene") and executes them server-side. Anthropic or OpenAI; Ollama not yet supported.
+- **Quick Commands** (was AI Control) — One-shot natural language commands ("make it warmer", "party mode", "fade to black over 5 seconds")
 - **Virtual Console** — Per-fixture channel sliders with correct labels from `.qxf` definitions, plus an **Identify** button per fixture (pulses it for physical location)
 - **Scene Management** — Activate, rename, duplicate, delete saved scenes via a hover-menu on each scene tile
 - **Cue Lists** (new tab) — Build audio-synced shows, GO/STOP playback, live elapsed-time indicator
@@ -37,7 +38,8 @@ See [CONTROL_SERVER_ARCHITECTURE.md](https://github.com/gfargo/lights-pi/blob/ma
 
 | Method | Path | Purpose |
 |--------|------|---------|
-| POST | `/api/command` | AI natural-language command |
+| POST | `/api/command` | AI natural-language command (one-shot interpreter) |
+| POST | `/api/chat` | Agentic chat — full tool-use loop, ~39 tools, Anthropic or OpenAI |
 | POST | `/api/action` | Structured action dispatch (used by [[MCP-Server]], bypasses AI interpreter) |
 | POST | `/api/batch` | Execute an ordered list of actions in one request |
 | POST | `/api/blackout` | Instant kill-all — zeroes every channel on targeted fixtures |
