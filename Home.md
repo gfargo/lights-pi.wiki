@@ -12,6 +12,8 @@ Lights Pi turns a Raspberry Pi into a dedicated DMX lighting controller that any
 - Generate lighting scenes with natural language ("make it warm and dim")
 - Manage fixtures and groups through a custom control server
 - **Expose the rig over [Model Context Protocol](https://modelcontextprotocol.io) so Claude Desktop, ChatGPT, Cursor, or any MCP-capable agent can drive the lights**
+- Mobile-first responsive UI, installable as a PWA on iOS and Android — see [[Mobile-and-PWA]]
+- Tab state persisted in the URL (`?tab=chat`, `?tab=cuelists`, etc.) — bookmarkable and refresh-stable
 - Provision and manage your Pi remotely with `lightsctl.sh`
 
 ## How It Works
@@ -30,6 +32,7 @@ New to Lights Pi? Start here:
 2. **[[Quick-Start]]** — Get up and running in 15 minutes
 3. **[[Hardware-Setup]]** — Connect your DMX fixtures
 4. **[[Configuration]]** — Customize your setup
+5. **[[Mobile-and-PWA]]** — Install the UI on your phone for tablescape-side control
 
 ## Documentation Sections
 

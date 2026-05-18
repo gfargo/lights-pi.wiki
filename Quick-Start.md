@@ -68,6 +68,29 @@ Exposes the rig as a [Model Context Protocol](https://modelcontextprotocol.io) e
 
 Then add `http://lights.local:5001/mcp` to your MCP client's config. See [[MCP-Server]] for the full tool catalog (48 tools as of v2.9.0) and client wiring examples.
 
+> **Only install MCP if you actually want it.** If you just want the web UI / Chat tab, skip this step. The Pi-health card will show `lighting-mcp: not installed` (muted, not red) — that's expected, not a failure.
+
+## Step 7: Install on Your Phone (Optional)
+
+The control server UI is a PWA. On your phone? Add it to your Home Screen for a chromeless, native-feeling app:
+
+- **iOS Safari:** Share → Add to Home Screen
+- **Android Chrome:** Install app prompt (or menu → Install app)
+
+See [[Mobile-and-PWA]] for the full mobile UX rundown.
+
+## Deploying Code Changes
+
+Once provisioned, updates to lights-pi source (control server, scripts, fixtures, etc.) deploy from your workstation with:
+
+```bash
+bash scripts/deploy.sh
+```
+
+This rsyncs `control-server/`, `scripts/`, and `lightsctl.sh` to the Pi and restarts `lighting-control.service`. After deploy, do a hard refresh in the browser (⌘⇧R on Mac, Ctrl⇧R on Windows/Linux) — the PWA service worker will otherwise serve stale CSS/JS.
+
+> `./lightsctl.sh update` is **not** how you deploy code — it only runs `sudo apt update && apt upgrade` on the Pi. See [[Troubleshooting]] → Common Pitfalls.
+
 ## Next Steps
 
 - Check the [[Command-Reference]] for all available commands

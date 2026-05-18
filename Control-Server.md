@@ -2,6 +2,8 @@
 
 The custom control server runs on the Pi at port `5000` and provides a richer interface on top of QLC+'s native web UI.
 
+_Current version: v2.13.2_
+
 ## Overview
 
 Access it at `http://lights.local:5000`
@@ -19,6 +21,32 @@ The control server provides:
 - **Fixture Groups** — Create / rename / delete groups inline from the drawer, organize fixtures into named zones, target commands to specific groups
 - **BLACKOUT** — Always-visible header button. Zeros every channel including strobe/macro state.
 - **Health Dashboard** — Live status of QLC+, WebSocket connection, AI provider, and workspace
+
+## Visual Identity (v2.13)
+
+The UI was redesigned in v2.13 around a minimal, console-inspired aesthetic:
+
+- **Geist Sans + Geist Mono** for body and code respectively
+- **CSS token system** on `:root` — `--ink`, `--paper`, `--rule`, `--amber-tungsten`, `--signal-*` — single source of truth for colors
+- **Amber-tungsten accent** (`#ffa257`) for active/selected states, evoking a warm filament
+- **Filament dot** indicator in the header (live status pulse)
+- **Animated tab indicator** slides under the active tab
+- **Eyebrow labels** on tool panels via `data-eyebrow` attribute (small uppercase context labels)
+- **BLACKOUT button** redesigned — always-visible header button, high-contrast red, single click zeros every channel including strobe and macro state
+
+## Tab Persistence (v2.13.2)
+
+The active tab is mirrored to the URL as `?tab=<name>` via `history.replaceState`, so:
+
+- Refresh lands you back on the same tab
+- Tab URLs are bookmarkable and shareable
+- The default landing tab (when no `?tab=` is present) is **Quick Commands** — changed from Chat in v2.13.1
+
+Valid values: `?tab=chat`, `ai`, `console`, `cuelists`, `chases`, `tools`, `diag`.
+
+## Mobile + PWA
+
+The UI is mobile-first and installable as a Progressive Web App on iOS and Android. See [[Mobile-and-PWA]] for installation steps, what works offline, and the mobile-specific UX (44px touch targets, full-screen modals, horizontal-scroll tabs row, edge-to-edge chat composer).
 
 ## Installation
 

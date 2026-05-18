@@ -10,6 +10,16 @@ Complete reference for all `lightsctl.sh` commands.
 
 All commands can also be run via Makefile shortcuts: `make <command>`
 
+## Deploying Code Changes
+
+`lightsctl.sh` is for **operating** the Pi. To **deploy lights-pi source** (control server, scripts, fixtures), use the deploy script directly:
+
+```bash
+bash scripts/deploy.sh
+```
+
+This rsyncs `control-server/`, `scripts/`, and `lightsctl.sh` to the Pi and restarts `lighting-control.service`. Hard-refresh your browser afterward to clear the PWA service worker cache.
+
 ## Core Commands
 
 | Command | Description |
@@ -30,7 +40,7 @@ All commands can also be run via Makefile shortcuts: `make <command>`
 | `harden` | Firewall, watchdog, unattended upgrades |
 | `add-key [pubkey]` | Install SSH public key on Pi |
 | `static-ip <ip/prefix> <gw>` | Configure static IP address |
-| `update` | apt update && upgrade on Pi |
+| `update` | Runs `sudo apt update && apt upgrade` on the Pi. **Does NOT pull lights-pi code** — use `bash scripts/deploy.sh` from your workstation for that. |
 
 ## Service Management
 

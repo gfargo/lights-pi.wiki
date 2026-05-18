@@ -2,6 +2,68 @@
 
 Common issues and how to fix them.
 
+## Common Pitfalls
+
+The four issues most likely to bite you. Read this section first.
+
+### `./lightsctl.sh update` doesn't deploy your code
+
+**Symptom:** You pushed new code, ran `./lightsctl.sh update`, hard-refreshed the browser — and the Pi is still running the old version.
+
+**Diagnosis:** `update` only runs `sudo apt update && apt upgrade` on the Pi. It's an OS-package updater, not a code deployer. There is no git pull happening on the Pi.
+
+**Fix:** Deploy from your workstation:
+
+```bash
+bash scripts/deploy.sh
+```
+
+This rsyncs `control-server/`, `scripts/`, and `lightsctl.sh` to the Pi and restarts `lighting-control.service`.
+
+---
+
+### Stale UI after deploy
+
+**Symptom:** Code deployed, service restarted, but the browser still shows the old layout / old colors / missing tab.
+
+**Diagnosis:** The PWA service worker (and ordinary browser cache) is serving cached CSS and JS.
+
+**Fix:** Hard refresh — **⌘⇧R** (Mac) or **Ctrl⇧R** (Windows/Linux). On iOS Safari, close the tab and reopen, or use Settings → Safari → Advanced → Website Data to clear `lights.local`.
+
+---
+
+### `lighting-mcp: not installed` on the Pi-health card
+
+**Symptom:** The Diagnostics tab shows `lighting-mcp: not installed` in a muted/grey state.
+
+**Diagnosis:** Expected behavior if you haven't installed the MCP server. As of v2.13.1, the diagnostics distinguish "not installed" (the systemd unit doesn't exist) from "inactive" (the unit exists but is stopped) — the former is muted, the latter is red.
+
+**Fix:** Only install MCP if you actually want to drive the rig from Claude Desktop / ChatGPT / Cursor / a custom agent:
+
+```bash
+./lightsctl.sh mcp-install
+```
+
+If you're happy with the Chat tab in the web UI, leave it uninstalled.
+
+---
+
+### Template changes not reflected after deploy
+
+**Symptom:** You edited a Jinja template under `control-server/templates/`, ran `bash scripts/deploy.sh`, and the page still renders the old template.
+
+**Diagnosis:** Flask caches templates in memory at process start. The deploy script restarts the service automatically, but if you rsynced manually you'll need to restart yourself.
+
+**Fix:**
+
+```bash
+ssh lights.local 'sudo systemctl restart lighting-control'
+```
+
+(Or just use `bash scripts/deploy.sh`, which does this for you.)
+
+---
+
 ## Quick Diagnostics
 
 Start with these commands to identify issues:

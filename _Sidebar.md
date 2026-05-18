@@ -7,6 +7,7 @@
 - [[Command-Reference]]
 - [[AI-Scene-Generation]]
 - [[Control-Server]]
+- [[Mobile-and-PWA]]
 - [[MCP-Server]]
 - [[Troubleshooting]]
 
