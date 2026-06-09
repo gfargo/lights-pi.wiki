@@ -220,6 +220,100 @@ sudo systemctl restart qlcplus-web
 
 ---
 
+## QLC+ Web UI Loads Blank
+
+**Symptoms:**
+- Service is active (`systemctl is-active qlcplus-web` returns `active`)
+- Browser connects to port 9999 but shows an empty page
+- No fixtures, scenes, or virtual console visible
+
+**Solutions:**
+
+### Check Workspace Version
+
+The most common cause is a workspace saved in QLC+ 5.x format on a Pi running
+4.14.1:
+
+```bash
+ssh pi@lights.local "head -10 ~/.qlcplus/default.qxw"
+```
+
+If you see `<Version>5.x.x</Version>`, the workspace needs converting. See
+[[Customization#qlc-workspace-compatibility]] for the full conversion guide.
+
+### Verify Autostart File
+
+QLC+ 4.14.1 ignores symlinks for autostart. Ensure it's a real file:
+
+```bash
+ssh pi@lights.local "ls -la ~/.qlcplus/autostart.qxw"
+# Should be a regular file (-rw-r--r--), NOT a symlink (l→)
+```
+
+Fix with:
+
+```bash
+ssh pi@lights.local "cp ~/.qlcplus/default.qxw ~/.qlcplus/autostart.qxw"
+sudo systemctl restart qlcplus-web
+```
+
+### Probe WebSocket
+
+Verify QLC+ has fixtures loaded in memory:
+
+```bash
+ssh pi@lights.local "python3 scripts/debug/probe_qlc_ws.py"
+```
+
+If `getChannelsValues` returns zero channels, the workspace didn't load.
+
+---
+
+## USB DMX Device Disconnects
+
+**Symptoms:**
+- ENTTEC / FTDI device drops from `/dev/ttyUSB0`
+- Chauvet D-Fi hub stops blinking
+- `dmesg` shows repeated connect/disconnect messages
+
+**Solutions:**
+
+### Normal Behavior (QLC+ Detaches Kernel Driver)
+
+When QLC+ starts and binds the DMX USB output, it uses `libftdi` which detaches
+the kernel `ftdi_sio` driver. The device disappearing from `/dev/ttyUSB*` is
+**expected** — QLC+ talks to the chip directly via libusb.
+
+### Random Disconnects (Power Issue on Pi 3)
+
+If the device drops randomly (common on Pi 3 with USB power limits), reset the
+port via sysfs:
+
+```bash
+# Find the USB path
+grep -l 0403 /sys/bus/usb/devices/*/idVendor
+# Reset (replace 1-1.2 with your path)
+sudo sh -c 'echo 0 > /sys/bus/usb/devices/1-1.2/authorized && sleep 1 && echo 1 > /sys/bus/usb/devices/1-1.2/authorized'
+```
+
+### Ensure USB Permissions
+
+The `libftdi` library needs raw USB access. Add this udev rule:
+
+```bash
+# /etc/udev/rules.d/98-ftdi-dmx.rules
+SUBSYSTEM=="usb", ATTR{idVendor}=="0403", ATTR{idProduct}=="6001", MODE="0666", GROUP="plugdev"
+```
+
+Then reload:
+
+```bash
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+```
+
+---
+
 ## Still Having Issues?
 
 - [Report an issue on GitHub](https://github.com/gfargo/lights-pi/issues/new)

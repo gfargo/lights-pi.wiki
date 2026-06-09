@@ -92,3 +92,23 @@ This enables:
 - Hardware watchdog (auto-reboot on hang)
 - Unattended security upgrades
 - USB device permissions for ENTTEC
+
+## Branding & Customization
+
+Customize the landing page text, add your own logo, and adjust the control
+server theme. See [[Customization]] for the full guide.
+
+Quick reference:
+
+```bash
+# Landing page text — set in .env, then:
+./lightsctl.sh landing-deploy
+
+# Custom logo — drop into control-server/static/:
+cp your-logo.webp control-server/static/logo.webp
+bash scripts/deploy.sh
+```
+
+## Remote Access (Tailscale)
+
+For accessing your Pi from outside the local network, see [[Tailscale]].

@@ -14,4 +14,6 @@
 **Advanced**
 - [[Hardware-Setup]]
 - [[Configuration]]
+- [[Customization]]
+- [[Tailscale]]
 - [[Architecture]]
