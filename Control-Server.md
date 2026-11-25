@@ -2,51 +2,49 @@
 
 The custom control server runs on the Pi at port `5000` and provides a richer interface on top of QLC+'s native web UI.
 
-_Current version: v2.13.2_
+_Current version: v2.17.0. See the [releases page](https://github.com/gfargo/lights-pi/releases) for changes._
 
 ## Overview
 
-Access it at `http://lights.local:5000`
+Access it at `http://lights.local:5000`. The header shows the install's name
+(`BRAND_NAME`, see [[Customization]]) and a live status indicator.
 
-The control server provides:
+Tabs:
 
-- **Chat** (new default tab) — Full agentic Claude/ChatGPT-style conversation with access to ~39 MCP tools. The LLM plans multi-step operations ("set up three-point lighting and save it as a scene") and executes them server-side. Anthropic or OpenAI; Ollama not yet supported.
-- **Quick Commands** (was AI Control) — One-shot natural language commands ("make it warmer", "party mode", "fade to black over 5 seconds")
-- **Virtual Console** — Per-fixture channel sliders with correct labels from `.qxf` definitions, plus an **Identify** button per fixture (pulses it for physical location)
-- **Scene Management** — Activate, rename, duplicate, delete saved scenes via a hover-menu on each scene tile
-- **Cue Lists** (new tab) — Build audio-synced shows, GO/STOP playback, live elapsed-time indicator
-- **Chases** (new tab) — Build QLC+ chases from a scene picker, start/stop via the native chase engine
-- **Quick Tools** (new tab) — Kelvin slider for white balance, strobe rate slider, palette assignment
-- **Diagnostics** (new tab) — Pi health (CPU temp / load / memory / disk / uptime / USB / service status), test_dmx button, systemd log tail
-- **Fixture Groups** — Create / rename / delete groups inline from the drawer, organize fixtures into named zones, target commands to specific groups
-- **BLACKOUT** — Always-visible header button. Zeros every channel including strobe/macro state.
-- **Health Dashboard** — Live status of QLC+, WebSocket connection, AI provider, and workspace
+- **Scenes** (default) — saved scene tiles (activate, rename, duplicate, delete) plus a one-line natural-language command box ("make it warmer", "fade to black over 5 seconds").
+- **Console** — per-fixture channel sliders labelled from the `.qxf` definitions, with an **Identify** button per fixture.
+- **Chat** — agentic conversation with ~39 tools. The model plans multi-step work ("set up three-point lighting and save it as a scene") and runs it server-side. Anthropic or OpenAI; Ollama is not supported for tool use. Conversations are stored on the Pi and listed in a drawer.
+- **Chases** — build QLC+ chases from a scene picker, start/stop them, tap tempo.
+- **Cue lists** — audio-synced shows with GO/STOP and elapsed time.
+- **Audio** — audio-reactive chases and calibration.
+- **Tools** — Kelvin slider, strobe rate, palette assignment.
+- **Diagnostics** — Pi health (CPU temperature, load, memory, disk, uptime, USB, services), DMX test sweep, log tail, RF scan, and the workspace switcher.
 
-## Visual Identity (v2.13)
+**Blackout** is always reachable: a header button on desktop, a full-width
+bar above the tab bar on phones. It zeros every channel, including strobe
+and macro state.
 
-The UI was redesigned in v2.13 around a minimal, console-inspired aesthetic:
+Fixture groups are created and edited from the groups drawer and can be the
+target of any command.
 
-- **Geist Sans + Geist Mono** for body and code respectively
-- **CSS token system** on `:root` — `--ink`, `--paper`, `--rule`, `--amber-tungsten`, `--signal-*` — single source of truth for colors
-- **Amber-tungsten accent** (`#ffa257`) for active/selected states, evoking a warm filament
-- **Filament dot** indicator in the header (live status pulse)
-- **Animated tab indicator** slides under the active tab
-- **Eyebrow labels** on tool panels via `data-eyebrow` attribute (small uppercase context labels)
-- **BLACKOUT button** redesigned — always-visible header button, high-contrast red, single click zeros every channel including strobe and macro state
+## Phone layout (v2.17)
 
-## Tab Persistence (v2.13.2)
+On a phone the header is one line and the tabs move to a bottom tab bar:
+Scenes, Console, Chat, Chases and **More** (a sheet with the remaining tabs).
+See [[Mobile-and-PWA]].
 
-The active tab is mirrored to the URL as `?tab=<name>` via `history.replaceState`, so:
+## Tab persistence
 
-- Refresh lands you back on the same tab
-- Tab URLs are bookmarkable and shareable
-- The default landing tab (when no `?tab=` is present) is **Quick Commands** — changed from Chat in v2.13.1
+The active tab is mirrored to the URL as `?tab=<name>`, so refresh lands on
+the same tab and tab URLs can be bookmarked. Valid values: `ai` (Scenes),
+`console`, `chat`, `chases`, `cuelists`, `audio`, `tools`, `diag`.
 
-Valid values: `?tab=chat`, `ai`, `console`, `cuelists`, `chases`, `tools`, `diag`.
+## Authentication
 
-## Mobile + PWA
-
-The UI is mobile-first and installable as a Progressive Web App on iOS and Android. See [[Mobile-and-PWA]] for installation steps, what works offline, and the mobile-specific UX (44px touch targets, full-screen modals, horizontal-scroll tabs row, edge-to-edge chat composer).
+Set `LIGHTS_PASSWORD` in the Pi's `~/control-server/.env` to require a
+login (and `FLASK_SECRET_KEY` so restarts keep sessions). Unset, the server
+is open to anyone who can reach it. The MCP server uses the same password as
+a Bearer token.
 
 ## Installation
 
@@ -54,11 +52,13 @@ The UI is mobile-first and installable as a Progressive Web App on iOS and Andro
 ./lightsctl.sh control-install
 ```
 
-This creates a Python venv on the Pi, installs dependencies, and sets up `lighting-control.service`.
+This creates a Python venv on the Pi, installs dependencies, and sets up `lighting-control.service`, which runs the app under gunicorn with a single eventlet worker. Code updates after that go through `bash scripts/deploy.sh`, which waits for `/healthz` before reporting success. If the unit already exists, `control-install` only starts it; run `sudo systemctl restart lighting-control` afterwards to pick up unit changes.
 
 ## Architecture
 
 The server maintains a **single persistent WebSocket** to QLC+ on a dedicated background thread. All HTTP requests dispatch channel commands through this one connection. This avoids the CLOSE_WAIT socket leak that occurs when each request opens its own short-lived connection (QLC+ 4.14.x has a hard limit of ~50 concurrent WebSocket clients).
+
+Since v2.16.2 the link heals itself: after three QLC+ calls in a row time out it is probed and, if dead, replaced. `/healthz` reports `qlc_bridge_ok`, `qlc_consecutive_timeouts` and `qlc_loop_restarts`, and returns 503 while calls are stalling.
 
 See [CONTROL_SERVER_ARCHITECTURE.md](https://github.com/gfargo/lights-pi/blob/main/docs/CONTROL_SERVER_ARCHITECTURE.md) for the full technical deep-dive.
 
@@ -108,6 +108,15 @@ See [CONTROL_SERVER_ARCHITECTURE.md](https://github.com/gfargo/lights-pi/blob/ma
 | DELETE | `/api/cue_lists/<id>` | Remove (stops playback first if running) |
 | POST | `/api/cue_lists/<id>/go` | GO — start playback |
 | POST | `/api/cue_lists/<id>/stop` | Halt running cue list |
+| POST | `/api/cue_lists/<id>/preview` | Apply the cue active at a timestamp, without touching playback |
+| GET | `/api/cue_lists/<id>/waveform` | Peak/RMS data for the cue list's audio |
+| GET | `/api/conversations` | List stored chat conversations (also POST, `/search`, `/<id>` GET/DELETE, `/<id>/fork`) |
+| GET | `/api/workspaces` | List workspaces (also POST to create, `/current`, `/<name>/load`, DELETE `/<name>`, `/<name>/export`, `/import`) |
+| GET | `/api/events` | Server-sent events stream of rig state changes |
+| GET | `/api/audio` | Audio engine state (also `/enable`, `/disable`, `/calibrate`, `/chase/<id>/start|stop`) |
+| GET | `/api/midi/devices` | MIDI inputs (also `/api/midi/mappings`, `/api/midi/state`) |
+| GET/POST | `/api/stage_layout` | Fixture x/y positions |
+| GET | `/healthz` | Liveness plus QLC+ link health; no login required |
 
 ## Saving Scenes
 

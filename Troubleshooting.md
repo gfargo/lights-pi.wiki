@@ -64,6 +64,23 @@ ssh lights.local 'sudo systemctl restart lighting-control'
 
 ---
 
+### Scenes fail with "Failed to apply scene … via WebSocket"
+
+**Symptom:** Every scene, colour or channel change times out while QLC+ and
+the lights themselves look fine.
+
+**Diagnosis:** The control server's link to QLC+ is stuck. Before v2.16.2 an
+eventlet threading bug could freeze it permanently. Check
+`curl http://lights.local:5000/healthz`: `qlc_bridge_ok: false` or a rising
+`qlc_consecutive_timeouts` confirms it.
+
+**Fix:** Upgrade to v2.16.2 or later, where the link is replaced
+automatically after three consecutive timeouts. On older versions, or if it
+persists, run `sudo systemctl restart lighting-control` on the Pi; QLC+
+keeps the current look.
+
+---
+
 ## Quick Diagnostics
 
 Start with these commands to identify issues:
@@ -166,6 +183,9 @@ Unplug and replug the ENTTEC. If `harden` was run, it should appear at `/dev/dmx
 ### Check WiFi Configuration
 
 Ensure WiFi credentials were set correctly during SD card preparation.
+Current Raspberry Pi OS manages Wi-Fi with NetworkManager: use `nmcli` or
+`./lightsctl.sh wifi-add-network`, not `wpa_supplicant.conf`, which does not
+persist.
 
 ### Try Direct IP
 
@@ -286,8 +306,11 @@ the kernel `ftdi_sio` driver. The device disappearing from `/dev/ttyUSB*` is
 
 ### Random Disconnects (Power Issue on Pi 3)
 
-If the device drops randomly (common on Pi 3 with USB power limits), reset the
-port via sysfs:
+If the device drops randomly (common on Pi 3 with USB power limits), check
+for undervoltage first with `vcgencmd get_throttled` on the Pi: `0x0` is
+clean; bits 0/16 mean undervoltage now/since boot. A marginal supply causes
+USB dropouts (flicker) and can escalate to hangs. Use an official 5.1 V
+supply. To recover the port without a reboot, reset it via sysfs:
 
 ```bash
 # Find the USB path

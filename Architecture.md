@@ -18,7 +18,7 @@ Technical overview of how Lights Pi components fit together.
    ┌──────────▼─────────────────────────────────▼──┐ HTTP+WebSocket │
    │ Flask control server (port 5000)              │◄───────────────┘
    │  • AI chat → DMX                              │
-   │  • Live virtual console                       │
+   │  • Live channel console                       │
    │  • Fixture groups                             │
    │  • .qxf-aware channels                        │
    │  • Scene save/snapshot                        │

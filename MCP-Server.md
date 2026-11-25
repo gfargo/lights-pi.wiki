@@ -125,6 +125,16 @@ Chases are ordered sequences of saved scenes with per-step timing — the time-b
 | `start_chase` | Begin playback (loops forever unless run_order is SingleShot) |
 | `stop_chase` | Halt playback; fixtures hold their current state |
 
+### Workspaces
+
+| Tool | Effect |
+|------|--------|
+| `list_workspaces` | Workspace files on the Pi, active one flagged |
+| `get_current_workspace` | Name and path of the active workspace |
+| `load_workspace` | Switch the active workspace |
+| `create_workspace` | New workspace, empty or copied from an existing one |
+| `delete_workspace` | Delete a workspace (refuses the active one) |
+
 ### Resources
 
 | URI | Payload |
@@ -173,10 +183,11 @@ Env vars (set in `/home/<user>/mcp-server/.env`, loaded by the systemd unit):
 | Variable | Default | Notes |
 |----------|---------|-------|
 | `CONTROL_URL` | `http://localhost:5000` | Flask backend URL |
-| `MCP_HOST` | `0.0.0.0` | Bind address |
+| `MCP_HOST` | _(empty)_ | Bind address; empty means all interfaces, IPv4 and IPv6 |
 | `MCP_PORT` | `5001` | Listen port |
 | `MCP_PATH` | `/mcp` | Streamable HTTP mount path |
-| `MCP_BEARER_TOKEN` | _(unset)_ | Reserved for auth — scaffolded, not enforced |
+| `LIGHTS_PASSWORD` | _(unset)_ | When set, `/mcp` requires a matching Bearer token |
+| `MCP_BEARER_TOKEN` | _(unset)_ | Fallback token for installs without `LIGHTS_PASSWORD` |
 | `MCP_HTTP_TIMEOUT` | `30` | Seconds for upstream Flask calls |
 
 ## Management Commands
@@ -188,6 +199,10 @@ Env vars (set in `/home/<user>/mcp-server/.env`, loaded by the systemd unit):
 ./lightsctl.sh mcp-uninstall   # disable, remove unit, drop firewall rule
 ```
 
-## Auth (Future Work)
+## Auth
 
-`MCP_BEARER_TOKEN` is plumbed through the systemd unit and read at startup, but not yet enforced. To enable, wrap `mcp.streamable_http_app()` with an ASGI middleware that checks the `Authorization: Bearer …` header. FastMCP also supports a full OAuth provider — overkill for a LAN rig, but the right choice if the endpoint is ever exposed off-network through the nginx/stunnel TLS proxy.
+Set `LIGHTS_PASSWORD` (the same shared password as the control server's web
+login) and every request to `/mcp` must carry
+`Authorization: Bearer <LIGHTS_PASSWORD>`; anything else gets `401`. With
+neither `LIGHTS_PASSWORD` nor `MCP_BEARER_TOKEN` set, the endpoint is open,
+which is fine on a trusted LAN. FastMCP also supports a full OAuth provider — overkill for a LAN rig, but the right choice if the endpoint is ever exposed off-network through the nginx/stunnel TLS proxy.

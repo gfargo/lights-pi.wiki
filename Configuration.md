@@ -1,6 +1,13 @@
 # Configuration
 
-All Lights Pi configuration is managed through environment variables in the `.env` file.
+Lights Pi uses two `.env` files:
+
+- **Workstation `.env`** (next to `lightsctl.sh`): how to reach the Pi,
+  provisioning, landing-page text, CLI scene generation.
+- **Pi `~/control-server/.env`**: the control server's own settings (AI
+  provider, password, branding). `scripts/deploy.sh` never copies `.env`, so
+  edit this one on the Pi (`./lightsctl.sh ssh`) or push it with
+  `./lightsctl.sh env-sync`.
 
 ## Environment Variables
 
@@ -33,6 +40,20 @@ cp .env.example .env
 | `AI_API_KEY` | API key for the chosen provider | — |
 | `AI_MODEL` | Model name (e.g. `gpt-4.1`) | `gpt-4.1` |
 | `AI_SCENE_STYLE` | Default scene style | `complete` |
+| `TAILSCALE_HOST` | Pi's MagicDNS name, used when `PI_HOST` is unreachable | — |
+
+### Control server variables (Pi `.env`)
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` | Provider for Scenes and Chat | `openai` |
+| `AI_PROVIDER_FAILOVER` | Ordered list, e.g. `anthropic,openai`, tried in turn | — |
+| `LIGHTS_PASSWORD` | Shared login password; unset means no login | — |
+| `FLASK_SECRET_KEY` | Session-signing key; set it so restarts keep sessions | random |
+| `BRAND_NAME`, `BRAND_SHORT_NAME`, `BRAND_ACCENT` | Install name and accent colour, see [[Customization]] | `Lights Pi`, `#ff6a1f` |
+| `CHAT_DB_PATH` | SQLite file for chat history | `~/.qlcplus/chat_history.db` |
+| `OSC_ENABLED`, `OSC_LISTEN_PORT` | OSC input | on, port `8000` |
+| `MOCK_DMX` | `1` runs without QLC+ or DMX hardware (development) | off |
 
 ### MCP Server Variables (Optional)
 
@@ -40,11 +61,12 @@ Used by `lighting-mcp.service` when the MCP server is installed.
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `MCP_HOST` | Bind address for the MCP HTTP server | `0.0.0.0` |
+| `MCP_HOST` | Bind address; empty means all interfaces, IPv4 and IPv6 | _(empty)_ |
 | `MCP_PORT` | Port the MCP endpoint listens on | `5001` |
 | `MCP_PATH` | Streamable HTTP mount path | `/mcp` |
 | `CONTROL_URL` | Where the MCP server reaches the Flask control server | `http://localhost:5000` |
-| `MCP_BEARER_TOKEN` | Reserved for bearer-token auth — scaffolded, not yet enforced | — |
+| `LIGHTS_PASSWORD` | When set, `/mcp` requires `Authorization: Bearer <password>` | — |
+| `MCP_BEARER_TOKEN` | Fallback token for installs without `LIGHTS_PASSWORD` | — |
 | `MCP_HTTP_TIMEOUT` | Seconds for upstream Flask calls | `30` |
 
 > **Note:** Use `PI_HOSTNAME`, not `HOSTNAME` — the latter is a macOS shell builtin.
@@ -65,6 +87,13 @@ QLC+ workspaces (`.qxw` files) define your fixture layout, scenes, and show sequ
 ./lightsctl.sh pull-workspace
 ```
 
+### Multiple workspaces
+
+Since v2.16.0 you can keep several workspaces on the Pi (one per production
+or venue) and switch between them from the **Diagnostics** tab, the API
+(`/api/workspaces`) or the MCP workspace tools. Fixture groups and the
+last-look snapshot are kept per workspace.
+
 ## Network Configuration
 
 ### Static IP
@@ -77,7 +106,13 @@ For production setups, assign a static IP:
 
 ### Dual WiFi
 
-Configure a backup WiFi network by setting `WIFI2_SSID` and `WIFI2_PSK` in your `.env` file. The Pi will automatically fall back to the secondary network if the primary is unavailable.
+`WIFI1_*` and `WIFI2_*` are used at provisioning time. To add a network
+later, use NetworkManager through the CLI (editing `wpa_supplicant.conf`
+does not persist on current Raspberry Pi OS):
+
+```bash
+./lightsctl.sh wifi-add-network "<ssid>" "<password>" [priority]
+```
 
 ## Security Hardening
 
@@ -95,18 +130,15 @@ This enables:
 
 ## Branding & Customization
 
-Customize the landing page text, add your own logo, and adjust the control
-server theme. See [[Customization]] for the full guide.
-
-Quick reference:
+Name the install, set its accent colour, and add a logo or `theme.css`.
+See [[Customization]] for the full guide.
 
 ```bash
-# Landing page text — set in .env, then:
-./lightsctl.sh landing-deploy
-
-# Custom logo — drop into control-server/static/:
-cp your-logo.webp control-server/static/logo.webp
-bash scripts/deploy.sh
+# On the Pi, in ~/control-server/.env:
+BRAND_NAME="Your Studio"
+BRAND_SHORT_NAME="Studio"
+BRAND_ACCENT="#ff6a1f"
+# then: sudo systemctl restart lighting-control
 ```
 
 ## Remote Access (Tailscale)

@@ -50,7 +50,7 @@ This runs `setup` (base install) followed by `harden` (firewall, watchdog, unatt
 
 ## Step 5: Install the Control Server (Optional)
 
-Adds an AI-powered web UI at `http://lights.local:5000` for natural-language commands, fixture groups, scene save/snapshot, and the live virtual console.
+Adds an AI-powered web UI at `http://lights.local:5000` with scenes, a channel console, agentic chat, chases, cue lists and diagnostics. On a phone it has a bottom tab bar and installs as an app (see [[Mobile-and-PWA]]). To give it your studio's name and colour, see [[Customization]].
 
 ```bash
 ./lightsctl.sh control-install

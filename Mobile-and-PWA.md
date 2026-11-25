@@ -13,6 +13,8 @@ You're going to want the lights controllable from wherever you're standing durin
 3. Scroll down → **Add to Home Screen**
 4. Confirm the name and tap **Add**
 
+The default name comes from `BRAND_SHORT_NAME` (see [[Customization]]). If you change the name later, remove the app and add it again to pick it up.
+
 The app icon appears on your Home Screen. Opening it launches the UI in standalone mode — no Safari chrome, just the control surface.
 
 ## Installing on Android (Chrome)
@@ -42,12 +44,17 @@ In practice: if the Pi is unreachable, the UI loads but every action will spinne
 
 ## Mobile UX
 
-The interface was rebuilt in v2.12 for one-handed phone use:
+Since v2.17 the phone layout is built for one thumb:
+
+- **One-line header** with the mark, the install name and live status
+- **Bottom tab bar**: Scenes, Console, Chat, Chases and **More**, which opens a sheet with Cue lists, Audio, Tools, Diagnostics and Fixture groups
+- **Blackout** is a full-width bar above the tab bar, reachable on every tab
+
+Carried over from the v2.12 mobile pass:
 
 - **44px touch targets** on every interactive element (Apple HIG minimum)
 - **16px input font size** to prevent iOS focus zoom (anything under 16px triggers Safari's auto-zoom)
 - **Safe-area insets** respected — content doesn't slide under the notch, home indicator, or rounded corners
-- **Horizontal-scroll tabs row** — tab labels overflow gracefully on narrow screens; scrollbar hidden on desktop where it isn't needed
 - **Full-screen modals on phones** — scene editor, group editor, etc. expand to fill the viewport
 - **Edge-to-edge chat composer** — the chat input docks to the bottom safe-area on small screens
 
@@ -68,8 +75,8 @@ Or just hard-refresh in a normal browser tab (⌘⇧R / Ctrl⇧R) before relying
 
 For the curious — the PWA is wired up by these endpoints on the control server:
 
-- `/manifest.json` — name, icons, theme color, display mode
-- `/icon.svg` — single SVG icon (scaled to all sizes by the browser)
+- `/manifest.json` — name (from `BRAND_NAME` / `BRAND_SHORT_NAME`), icons, theme colour, display mode
+- `/icon.svg` — the swatch app icon (scaled to all sizes by the browser)
 - `/sw.js` — service worker, shell caching
 - Apple meta tags in `<head>` — `apple-mobile-web-app-capable`, `apple-mobile-web-app-status-bar-style`, etc.
 

@@ -63,6 +63,26 @@ rules by default. Your existing firewall configuration stays unchanged.
 For per-device access restrictions, use
 [Tailscale ACLs](https://tailscale.com/kb/1018/acls) in your admin console.
 
+## Trusted HTTPS
+
+```bash
+./lightsctl.sh tailscale-https install   # or: status | remove
+```
+
+This uses `tailscale serve` and a Tailscale certificate for the Pi's
+`ts.net` name:
+
+| URL | Service |
+|-----|---------|
+| `https://<pi-name>.<tailnet>.ts.net` | Landing page (nginx, `:443`) |
+| `https://<pi-name>.<tailnet>.ts.net:5443` | Control server |
+| `https://<pi-name>.<tailnet>.ts.net:9443` | QLC+ web UI |
+
+Plain `:5000` and `:9999` keep working, and `https://lights.local` keeps its
+mkcert certificate. A weekly systemd timer renews the certificate. MagicDNS
+and HTTPS certificates must be enabled for the tailnet in the Tailscale
+admin console.
+
 ## Sharing Access (Tailscale Funnel)
 
 Temporarily share access with someone NOT on your tailnet:
@@ -75,8 +95,8 @@ sudo tailscale funnel 5000
 sudo tailscale funnel --remove 5000
 ```
 
-> ⚠️ Funnel exposes the service to the public internet. Use temporarily and
-> only for non-sensitive services.
+> ⚠️ Funnel exposes the service to the public internet. Set
+> `LIGHTS_PASSWORD` on the Pi first, and use it only temporarily.
 
 ## MCP Agents Over Tailscale
 

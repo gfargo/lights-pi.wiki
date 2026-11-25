@@ -18,7 +18,7 @@ All commands can also be run via Makefile shortcuts: `make <command>`
 bash scripts/deploy.sh
 ```
 
-This rsyncs `control-server/`, `scripts/`, and `lightsctl.sh` to the Pi and restarts `lighting-control.service`. Hard-refresh your browser afterward to clear the PWA service worker cache.
+This rsyncs `control-server/`, `scripts/`, and `lightsctl.sh` to the Pi, restarts `lighting-control.service`, and waits for `/healthz` to answer. It never copies `.env`, `static/logo.*` or `static/theme.css`. Hard-refresh your browser afterward to clear the PWA service worker cache.
 
 ## Core Commands
 
@@ -75,6 +75,8 @@ This rsyncs `control-server/`, `scripts/`, and `lightsctl.sh` to the Pi and rest
 | `ssh` | Open interactive shell on Pi |
 | `reboot` | Reboot the Pi |
 | `os-version` | Show OS and kernel version |
+| `rf-scan` | Survey 2.4 GHz Wi-Fi against the wireless DMX channel |
+| `tailscale-https [install\|status\|remove]` | Trusted HTTPS over Tailscale on `:5443` / `:9443` (see [[Tailscale]]) |
 
 ## AI Scene Generation
 

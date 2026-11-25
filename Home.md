@@ -12,7 +12,9 @@ Lights Pi turns a Raspberry Pi into a dedicated DMX lighting controller that any
 - Generate lighting scenes with natural language ("make it warm and dim")
 - Manage fixtures and groups through a custom control server
 - **Expose the rig over [Model Context Protocol](https://modelcontextprotocol.io) so Claude Desktop, ChatGPT, Cursor, or any MCP-capable agent can drive the lights**
-- Mobile-first responsive UI, installable as a PWA on iOS and Android — see [[Mobile-and-PWA]]
+- Thumb-first phone UI with a bottom tab bar, installable as a PWA on iOS and Android — see [[Mobile-and-PWA]]
+- Per-install name, accent colour and logo — see [[Customization]]
+- Multiple workspaces, one per production or venue
 - Tab state persisted in the URL (`?tab=chat`, `?tab=cuelists`, etc.) — bookmarkable and refresh-stable
 - Provision and manage your Pi remotely with `lightsctl.sh`
 
@@ -20,7 +22,7 @@ Lights Pi turns a Raspberry Pi into a dedicated DMX lighting controller that any
 
 1. A Raspberry Pi runs QLC+ headless, connected to your fixtures via an ENTTEC DMX USB Pro
 2. The QLC+ web UI (port 9999) provides full fixture control from any browser
-3. A custom Flask control server (port 5000) adds AI-powered scene generation
+3. A custom Flask control server (port 5000) adds the phone-friendly control UI, AI chat and scene generation
 4. An MCP server (port 5001) exposes the same control surface to LLM agents over Streamable HTTP
 5. The `lightsctl.sh` CLI handles provisioning, deployment, and diagnostics from your workstation
 
@@ -52,6 +54,10 @@ These docs are sourced from the [GitHub Wiki](https://github.com/gfargo/lights-p
 1. Click "Edit on GitHub" on any page
 2. Make your changes in the wiki editor
 3. Changes appear on the site within an hour (no deploy needed)
+
+## Releases
+
+See the [releases page](https://github.com/gfargo/lights-pi/releases) for what changed in each version. The current release is v2.17.0.
 
 ## Need Help?
 

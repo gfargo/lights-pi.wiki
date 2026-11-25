@@ -11,6 +11,8 @@ Lights Pi includes an AI-powered scene generation system that translates natural
 5. It generates a QLC+ scene XML with correct channel values per fixture
 6. The scene is applied live via WebSocket — lights change immediately
 
+In the web UI this is the command box on the **Scenes** tab, and the **Chat** tab can generate, save and recall scenes as part of a longer conversation. The CLI below is for scripted or offline use; pass `--workspace <file>` or `--add-to-workspace` so it knows which fixtures to target.
+
 ## Fixture-Aware Generation
 
 The AI doesn't guess channel positions. It knows that:
