@@ -22,7 +22,7 @@ A look is what the rig shows at one moment. Make them any way you like:
 - **Palettes** on the **Cue lists** tab: a named colour, intensity or full
   look for some fixtures ("Warm wash", "Half front"). Cues that use a
   palette follow it, so changing it once changes every cue. See
-  [Cue Stacks and Show Mode](https://github.com/gfargo/lights-pi/wiki/Cue-Stacks-and-Show-Mode#palettes).
+  [Cue Stacks and Show Mode](https://github.com/gfargo/lights-pi/wiki/Cue-Stacks-and-Show-Mode).
 
 ## 3. Put them in order
 
