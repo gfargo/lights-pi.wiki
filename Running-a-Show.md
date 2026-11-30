@@ -1,0 +1,78 @@
+# Running a Show
+
+How to go from a rig of fixtures to a show you can run from an iPad, using
+the pieces Lights Pi has: the Stage plan, scenes, palettes, effects, cue
+stacks or cue lists, the pre-show check and show mode.
+
+## 1. Place and group the fixtures
+
+On the **Stage** tab, set the room's size and drag each fixture to where it
+hangs. Select a few and press **Make group** ("front", "back", "sides").
+Groups let commands, palettes and effects aim at part of the rig, and the
+Stage order is the direction effects travel across the room.
+
+## 2. Build the looks
+
+A look is what the rig shows at one moment. Make them any way you like:
+
+- **Scenes** on the **Scenes** tab. Recall one, ask the command bar for one
+  ("warm amber wash on the front, deep blue on the back"), or set the
+  **Console** faders by hand. After a command, **Save** in the command
+  history keeps the result as a scene.
+- **Palettes** on the **Cue lists** tab: a named colour, intensity or full
+  look for some fixtures ("Warm wash", "Half front"). Cues that use a
+  palette follow it, so changing it once changes every cue. See
+  [Cue Stacks and Show Mode](https://github.com/gfargo/lights-pi/wiki/Cue-Stacks-and-Show-Mode#palettes).
+
+## 3. Put them in order
+
+Pick the kind of running order that suits the show:
+
+- **Cue stack**: numbered cues the operator takes one at a time with **GO**,
+  each with a fade, an optional separate fade-out, a delay, and a follow
+  that fires the next cue by itself. For theatre, talks and anything that
+  waits for a person. See [Cue Stacks and Show Mode](https://github.com/gfargo/lights-pi/wiki/Cue-Stacks-and-Show-Mode).
+- **Cue list**: cues at fixed times that run by themselves once started.
+  For a song, a video or a pre-recorded show. See
+  [Cue lists and the timeline](#cue-lists-and-the-timeline) below.
+
+## 4. Add movement
+
+**Effects** on the **Tools** tab put movement on top of a look: a dimmer
+wave across the front, a rainbow on the back, a pulse on the beat. Cues can
+start and stop them. See [Effects](https://github.com/gfargo/lights-pi/wiki/Effects).
+
+## 5. Check the rig before doors
+
+**Diagnostics → Pre-show check** gives one verdict: DMX interface, QLC+
+link, power, temperature, services, Wi-Fi, and a fixture walk where you
+flash each fixture and mark it. Then **Save snapshot** keeps the whole show
+in one file, so you can get back to exactly this if anything is changed
+during the run. See [Pre-Show Check](https://github.com/gfargo/lights-pi/wiki/Pre-Show-Check).
+
+## 6. Run it
+
+Open **Show mode** (`/show`) on the iPad: the current and next cue with
+their notes, a big GO, Back and Blackout, a loud banner if the Pi stops
+answering, and the screen kept awake. GO can also come from a MIDI foot
+pedal ([MIDI](https://github.com/gfargo/lights-pi/wiki/MIDI)), a Bluetooth page-turner, or QLab over OSC
+([OSC](https://github.com/gfargo/lights-pi/wiki/OSC)).
+
+## Cue lists and the timeline
+
+A cue list is a set of cues at fixed times: a scene, a chase, blackout, or
+any action (strobe, fade, start an effect). **Go** runs it from the top;
+the server keeps the time, so it runs on even if the browser closes.
+
+- **Edit** opens the timeline. Drag cues to re-time them, Shift-click to
+  move several, right-click or long-press to edit, duplicate or delete.
+- Attach the show's audio to see its waveform under the cues. The browser
+  works out the waveform, so the file never goes to the Pi.
+- Click or drag along the ruler to preview that moment on the rig.
+- **▶ From 2:30** starts from the point you clicked; the look for that
+  moment comes on first. **Pause** holds the look and the time; **Resume**
+  carries on from there.
+- To follow another app's playhead (QLab, a DAW), send
+  `/cue_list/<name>/time <seconds>` over OSC a few times a second. Scrubbing
+  the source moves the lights, and the list holds when the messages stop.
+  See [OSC](https://github.com/gfargo/lights-pi/wiki/OSC).

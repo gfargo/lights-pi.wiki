@@ -1,0 +1,134 @@
+# Cue stacks
+
+A cue stack is how most shows run: a numbered list of looks you step through
+one at a time with **GO**, as the action happens. Each cue fades in over its
+own time. Use a [cue list](https://github.com/gfargo/lights-pi/wiki/Running-a-Show#cue-lists-and-the-timeline) instead for parts
+locked to a track (a timeline that runs by itself once started).
+
+## Build one
+
+**Cue lists** tab → **Cue stacks** → **New cue stack**, then **Open** it.
+
+- **Record current look**: set the rig how you want it (scenes, the
+  Console, the Stage plan, chat) and press it. The cue stores every fixture's
+  channels as they are now.
+- **Add cue**: a cue that plays a scene. A scene is read when the cue fires,
+  so editing the scene later changes the cue too.
+
+Each cue has:
+
+| Field | |
+|---|---|
+| **Cue** | Its number. Decimals slot a cue in between: 2.5 runs after 2. |
+| **Label**, **Note** | What it is, and what to wait for ("on the line *goodnight*"). The note shows next to Now and Next while you run. |
+| **Look** | A scene, a palette, or the recorded look. |
+| **Fade** | Seconds to crossfade into it. 0 snaps. |
+| **Out** | Optional: a different time for levels going down (a slow fade-out under a quick fade-up). |
+| **Delay** | Optional: wait this long after GO before fading. |
+| **Follow** | Optional: fire the next cue by itself this long after this cue finishes. Chain cues with it. |
+
+Press **Save** after editing. GO saves for you if you forget.
+
+## Run it
+
+- **GO**: fade to the next cue (the first one, if the stack isn't running).
+  Pressing GO during a fade starts the next fade from wherever the lights
+  have got to.
+- **Back**: fade to the previous cue, using that cue's fade time.
+- **Go to** on a row jumps straight to that cue.
+- **Release**: stop any fade or follow and clear the position. The lights
+  stay as they are.
+
+The fade runs on the Pi, so closing the browser or losing the iPad's Wi-Fi
+mid-fade doesn't stop it. Moving a channel by hand (Console, a scene, MIDI)
+during a fade takes that channel out of the fade. **Blackout** stops a fade
+and any follow.
+
+One stack is active at a time: the one that last got GO, Back or a jump.
+
+## Effects from cues
+
+A cue can start and stop effects ([Effects](https://github.com/gfargo/lights-pi/wiki/Effects)) when it's
+fired, through the API or MCP: `"effects_start": ["Front wave"]`,
+`"effects_stop": ["Rainbow"]`, or `"effects_stop": "all"`. Stops happen
+first, so one cue can swap one effect for another.
+
+## Palettes
+
+A palette is a named preset for one part of a look: **colour**, **intensity**
+or the **full look**, on all fixtures, a group, or chosen fixtures. Make
+one under **Palettes** on the Cue lists tab: set the lights, pick the kind
+and the fixtures, and press **Save current look**. Colour keeps only the
+colour channels (red, green, blue, white, warm, cool, amber…); intensity
+keeps the dimmer (or the colour channels on fixtures that have no dimmer).
+
+A cue's **Look** can be a palette instead of a scene. The cue stores which
+palette, not its levels, and reads them when it's fired, so changing
+"Warm wash" once (**Update** captures the rig again) changes every cue that
+uses it on its next GO. Renaming a palette keeps its cues. Each palette
+lists the cues that use it, and deleting one that's in use asks first.
+
+Through the API or MCP a cue can layer several palettes, later ones winning
+on a shared channel: `{"number": 4, "palettes": ["Warm wash", "Half front"]}`.
+
+QLC+ scenes store their own levels, so a scene can't follow a palette; use
+a palette cue, or **Apply** the palette and save a scene from it.
+
+## Show mode
+
+Open **Show mode** (on the Cue lists tab, or `/show`) on the iPad for the
+performance. It's a separate page with nothing on it that edits anything:
+
+- Pick the stack once; the page remembers it. Hold **change stack** to pick
+  another, and hold **exit** (1.5 s) to go back to the full app.
+- Current and next cue with their notes in large type, the fade's progress,
+  a big **GO**, **Back** and **Blackout**.
+- After a Blackout a red banner stays up until a GO, or until you hold
+  **restore** (1 s), which fades back to the current cue's look.
+- If the Pi stops answering for 2 s, a red banner says so and GO, Back and
+  Blackout are switched off, so a press can't silently do nothing. A green
+  "Reconnected" shows when it's back.
+- GO from MIDI, OSC or an agent shows up on the screen within half a second.
+- Bluetooth page-turner pedals and keyboards work: Space, Enter, Page Down or
+  → for GO; Page Up or ← for Back. Presses closer than half a second apart
+  count as one.
+- The screen is kept on with the Screen Wake Lock API where the browser
+  allows it (it needs HTTPS), and otherwise with a silent looping video. For
+  a long show, also set the iPad's **Auto-Lock** to Never, or use Guided
+  Access to stop anyone leaving the page.
+
+Tip: add `/show` to the iPad's home screen for a full-screen app with no
+Safari toolbar.
+
+## From other devices
+
+- **MIDI**: bind a button to **Cue stack GO** or **Cue stack Back** on the
+  MIDI tab (see [MIDI](https://github.com/gfargo/lights-pi/wiki/MIDI)); a foot pedal that sends MIDI notes works
+  the same.
+- **OSC** (TouchOSC, QLab): `/stack/go`, `/stack/back`, `/stack/release`, and
+  `/stack/jump <cue>`; see [OSC](https://github.com/gfargo/lights-pi/wiki/OSC).
+- **Agents (MCP)**: `cue_stack_go`, `cue_stack_back`, `record_cue` and the rest;
+  see [MCP Server](https://github.com/gfargo/lights-pi/wiki/MCP-Server).
+
+## API
+
+| Method | Path | |
+|---|---|---|
+| GET | `/api/cue_stacks` | Stacks, and the active stack's state |
+| GET/POST | `/api/palettes` | List palettes (with the cues using each) / create one (`name`, `kind`, `groups`, `fixtures`; captures the live output unless `values` is given) |
+| GET/PATCH/DELETE | `/api/palettes/<id or name>` | Describe / rename or replace values / delete (`?force=1` when cues use it) |
+| POST | `/api/palettes/<ref>/record` | Re-capture its levels from the live output |
+| POST | `/api/palettes/<ref>/apply` | Put its levels on the rig now |
+| GET | `/api/cue_stacks/active` | Current and next cue, running fade (`duration_ms`, `elapsed_ms`), `following`, `blackout` (a full blackout since the last GO or any light coming back) |
+| POST | `/api/cue_stacks` | Create: `{"name", "description", "cues": [...]}` |
+| GET / PATCH / DELETE | `/api/cue_stacks/<id or name>` | Describe, change (name, description, the whole `cues` array), delete |
+| POST | `/api/cue_stacks/<id>/record` | Add a cue from the current output: `{"number", "label", "note", "fade", "groups"}`, all optional; an existing number gets its look replaced |
+| POST | `/api/cue_stacks/<id>/go` | GO; `{"cue": 12}` jumps to a cue by number or id |
+| POST | `/api/cue_stacks/<id>/back` | Back |
+| POST | `/api/cue_stacks/<id>/release` | Release |
+
+A cue in the API: `{"number": 2.5, "label": "", "note": "", "look": {"scene_id": "16"}`
+or `{"values": {"1": 255}}`, `"fade_ms": 3000, "fade_out_ms": null,
+"delay_ms": 0, "follow_ms": null}`. Times can also be given as `"fade": "3s"`.
+Cue ids are kept when you renumber, so the running position follows the cue.
+Stacks are stored in `cue_stacks.json` next to the workspace.

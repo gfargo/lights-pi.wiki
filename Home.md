@@ -9,6 +9,9 @@ Lights Pi turns a Raspberry Pi into a dedicated DMX lighting controller that any
 **Key capabilities:**
 
 - Control DMX fixtures through QLC+'s web interface
+- Run a show from an iPad: cue stacks fired with GO, a locked show mode, a pre-show check and whole-show snapshots — see [[Running-a-Show]]
+- Palettes, effects (waves, rainbows, pulses) and cue lists you can pause and start anywhere
+- MIDI controllers, OSC (TouchOSC, QLab) and sound-reactive light from a USB mic — see [[MIDI]], [[OSC]], [[Audio-Reactive]]
 - Generate lighting scenes with natural language ("make it warm and dim")
 - Manage fixtures and groups through a custom control server
 - **Expose the rig over [Model Context Protocol](https://modelcontextprotocol.io) so Claude Desktop, ChatGPT, Cursor, or any MCP-capable agent can drive the lights**
