@@ -2,7 +2,7 @@
 
 A cue stack is how most shows run: a numbered list of looks you step through
 one at a time with **GO**, as the action happens. Each cue fades in over its
-own time. Use a [cue list](https://github.com/gfargo/lights-pi/wiki/Running-a-Show#cue-lists-and-the-timeline) instead for parts
+own time. Use a [cue list](https://github.com/gfargo/lights-pi/wiki/Running-a-Show) instead for parts
 locked to a track (a timeline that runs by itself once started).
 
 ## Build one
