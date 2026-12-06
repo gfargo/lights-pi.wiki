@@ -88,3 +88,28 @@ the server keeps the time, so it runs on even if the browser closes.
   `/cue_list/<name>/time <seconds>` over OSC a few times a second. Scrubbing
   the source moves the lights, and the list holds when the messages stop.
   See [OSC](https://github.com/gfargo/lights-pi/wiki/OSC).
+
+### Keyboard shortcuts
+
+In the timeline (press **?** there for this list). Keys are ignored while
+you type in a field, so Space still types.
+
+| Key | Does |
+|---|---|
+| Space | Play or pause. With the virtual rig open: the preview and the song. With the cue list running on the rig: pause or resume it. Otherwise: open the virtual rig and play from the cursor. Space never starts the cue list on the rig; that's **Go**. |
+| ← → | Move the cursor one snap step (Shift: ×10). With cues selected, move them. |
+| [ ] | Previous / next cue: selects it and moves the cursor there |
+| Home / End | Cursor to the start / end |
+| N | New cue at the cursor |
+| P | Preview the selected cue |
+| Delete / Backspace | Delete the selected cues |
+| ⌘/Ctrl D | Duplicate the selected cues |
+| ⌘/Ctrl A | Select every cue |
+| ⌘/Ctrl S | Save |
+| + − F | Zoom in, out, fit |
+| V | Open or close the virtual rig |
+| Enter | Select the focused cue (Shift: add it to the selection) |
+| Esc | Close the menu, then clear the selection, then close the virtual rig, then the timeline |
+| ? | Show the shortcut list |
+
+The buttons' tooltips show their keys too.
