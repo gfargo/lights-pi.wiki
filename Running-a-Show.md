@@ -77,6 +77,9 @@ the server keeps the time, so it runs on even if the browser closes.
 
 - **Edit** opens the timeline. Drag cues to re-time them, Shift-click to
   move several, right-click or long-press to edit, duplicate or delete.
+- **↶ Undo** and **↷ Redo** (⌘/Ctrl Z, ⇧⌘/Ctrl Z) step back and forward
+  through your edits, one at a time. **Revert** goes back to the last save
+  and can be undone too.
 - Attach the show's audio to see its waveform under the cues. The browser
   works out the waveform, so the file never goes to the Pi.
 - Click or drag along the ruler to preview that moment on the rig. Untick
@@ -106,6 +109,8 @@ you type in a field, so Space still types.
 | ⌘/Ctrl D | Duplicate the selected cues |
 | ⌘/Ctrl A | Select every cue |
 | ⌘/Ctrl S | Save |
+| ⌘/Ctrl Z | Undo the last change (also the **↶ Undo** button). Works back past a save; a text field keeps its own ⌘Z. |
+| ⇧⌘/Ctrl Z, Ctrl Y | Redo (**↷ Redo**) |
 | + − F | Zoom in, out, fit |
 | V | Open or close the virtual rig |
 | Enter | Select the focused cue (Shift: add it to the selection) |
